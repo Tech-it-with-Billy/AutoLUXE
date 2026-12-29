@@ -53,77 +53,16 @@ async function apiRequest(endpoint, options = {}) {
     return data;
 }
 
-<<<<<<< HEAD
 export function registerUser(userData) {
     return apiRequest('/api/accounts/register/', {
         method: 'POST',
         body: JSON.stringify(userData)
     })
 }
-||||||| 7e14ade
-export function registerUser(userData) {
-    return apiRequest('/api/users/register/', {
-        method: 'POST',
-        body: JSON.stringify(userData)
-    })
-}
-=======
-export const api = {
-    get: (endpoint, options = {}) =>
-        apiRequest(endpoint, {
-            ...options,
-            method: 'GET',
-        }),
-    
-    post: (endpoint, body, options = {}) =>
-        apiRequest(endpoint, {
-            ...options,
-            method: 'POST',
-            body: body instanceof FormData
-                ? body
-                : JSON.stringify(body),
-        }),
-    
-    put: (endpoint, body, options = {}) =>
-        apiRequest(endpoint, {
-            ...options,
-            method: 'PUT',
-            body: body instanceof FormData
-                ? body
-                : JSON.stringify(body),
-        }),
-    
-    patch: (endpoint, body, options = {}) =>
-        apiRequest(endpoint, {
-            ...options,
-            method: 'PATCH',
-            body: body instanceof FormData
-                ? body
-                : JSON.stringify(body),
-        }),
-    
-    delete: (endpoint, options = {}) =>
-        apiRequest(endpoint, {
-            ...options,
-            method: 'DELETE',
-        }),
-};
->>>>>>> main
 
-<<<<<<< HEAD
 export function loginUser(credentials) {
     return apiRequest('/api/accounts/login/', {
         method: 'POST',
         body: JSON.stringify(credentials)
     })
 }
-||||||| 7e14ade
-export function loginUser(credentials) {
-    return apiRequest('/api/users/login/', {
-        method: 'POST',
-        body: JSON.stringify(credentials)
-    })
-}
-=======
-export default api;
->>>>>>> main
