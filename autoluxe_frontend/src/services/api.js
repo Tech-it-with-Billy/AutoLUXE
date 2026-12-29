@@ -23,14 +23,14 @@ async function apiRequest(endpoint, options ={}){
 }
 
 export function registerUser(userData) {
-    return apiRequest('/api/users/register/', {
+    return apiRequest('/api/accounts/register/', {
         method: 'POST',
         body: JSON.stringify(userData)
     })
 }
 
 export function loginUser(credentials) {
-    return apiRequest('/api/users/login/', {
+    return apiRequest('/api/accounts/login/', {
         method: 'POST',
         body: JSON.stringify(credentials)
     })
