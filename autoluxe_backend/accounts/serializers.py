@@ -7,18 +7,26 @@ class UserSerializer(serializers.ModelSerializer):
         fields = ('id', 'username', 'email', 'date_joined')
 
 class RegisterSerilizer(serializers.ModelSerializer):
+    email = serializers.EmailField(required=True)
+    password = serializers.CharField(write_only=True)
     class Meta:
         model = User
         fields = ('username', 'email', 'password')
+    
+    def validate_email(self, value):
+        normalized = value.strip().lower()
+        if User.objects.filter(email__iexact=normalized).exists():
+            raise serializers.ValidationError('A user with the same email already exists!')
+        return normalized
         
     def create(self, validated_data):
         user = User.objects.create_user(
-            validated_data['username'],
-            validated_data['email'],
-            validated_data['password'],
+            username=validated_data['username'],
+            email=validated_data['email'],
+            password=validated_data['password'],
         )
         return user
 
 class LoginSerializer(serializers.Serializer):
-    username = serializers.CharField(required=True)
+    email = serializers.EmailField(required=True)
     password = serializers.CharField(required=True, write_only=True)
