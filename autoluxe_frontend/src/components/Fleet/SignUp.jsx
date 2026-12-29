@@ -10,7 +10,7 @@ function FleetSignUp() {
     const navigate = useNavigate();
 
     const [ formData, setFormData ] = useState({
-        name: '',
+        username: '',
         email: '',
         password: '',
     });
@@ -35,16 +35,16 @@ function FleetSignUp() {
         setSuccess('');
         setLoading(true);
 
-        const nameParts = formData.name.trim().split(/\s+/);
+        const username = typeof formData.username === 'string' ? formData.username.trim() : '';
 
-        if (!nameParts[0]) {
+        if (!username) {
             setError('Please enter your name.');
             setLoading(false);
             return;
         }
 
         const userData = {
-            name: nameParts[0],
+            username,
             email: formData.email.trim(),
             password: formData.password,
         };
@@ -90,14 +90,14 @@ function FleetSignUp() {
                 <div className="flex flex-col gap-5 w-120 p-20 h-150  justify-center">
                     <h1 className="text-2xl font-bold">Sign up for AutoLUXE Fleet</h1>
                     <form onSubmit={handleSubmit}>
-                        <label htmlFor="name">Name*</label>
+                        <label htmlFor="username">Name*</label>
                         <input 
                             className="border-1 w-70 block mb-4 p-2 rounded-md" 
                             type="text" 
-                            id="name" 
-                            name="name"
-                            autoComplete="name"
-                            value={formData.name}
+                            id="username" 
+                            name="username"
+                            autoComplete="username"
+                            value={formData.username}
                             onChange={handleChange}
                             required 
                         />
