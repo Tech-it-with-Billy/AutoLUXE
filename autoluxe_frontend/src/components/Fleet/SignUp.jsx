@@ -6,7 +6,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { registerUser } from "../../services/api";
 
 
-function FleetSignUp() {
+function FleetSignUp() { 
     const navigate = useNavigate();
 
     const [ formData, setFormData ] = useState({
