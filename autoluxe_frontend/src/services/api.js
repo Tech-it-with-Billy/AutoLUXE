@@ -1,6 +1,6 @@
 const API_BASE_URL = (
     import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000'
-).replace(/\/+$/, "");
+).replace(/\/+$/, '');
 
 async function apiRequest(endpoint, options = {}) {
     const accessToken = localStorage.getItem('access_token');
@@ -24,7 +24,9 @@ async function apiRequest(endpoint, options = {}) {
             headers,
         });
     } catch (error) {
-        const networkError = new Error('Unable to connect to the server.');
+        const networkError = new Error(
+            'Unable to connect to the server.'
+        );
         networkError.status = null;
         networkError.data = null;
         throw networkError;
@@ -56,13 +58,13 @@ async function apiRequest(endpoint, options = {}) {
 export function registerUser(userData) {
     return apiRequest('/api/accounts/register/', {
         method: 'POST',
-        body: JSON.stringify(userData)
-    })
+        body: JSON.stringify(userData),
+    });
 }
 
 export function loginUser(credentials) {
     return apiRequest('/api/accounts/login/', {
         method: 'POST',
-        body: JSON.stringify(credentials)
-    })
+        body: JSON.stringify(credentials),
+    });
 }
